@@ -1,0 +1,4 @@
+Datum;Benutzer;Kennzahl;Wert
+01.06.2026;alice;requests;1.234,50
+01.06.2026;bob;requests;980,00
+01.06.2026;alice;cpu_seconds;3.600,25

@@ -1,0 +1,10 @@
+[Unit]
+Description=Trigger one ETL run via the running etl-service
+After=etl-service.service
+Requires=etl-service.service
+
+[Service]
+Type=oneshot
+# POST to the admin endpoint of the long-running service to kick off a daily run.
+# --fail makes the unit report failure if the HTTP call errors (alertable).
+ExecStart=/usr/bin/curl --fail --silent --show-error -X POST http://localhost:8080/reports/run

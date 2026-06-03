@@ -1,0 +1,6 @@
+# Classic cron alternative to the systemd timer.
+# Install with:  sudo cp ops/etl.cron /etc/cron.d/etl-service
+#
+# Runs every day at 06:00, triggering a run via the long-running service's admin endpoint.
+# m h dom mon dow user  command
+0 6 * * *  etl  /usr/bin/curl --fail --silent --show-error -X POST http://localhost:8080/reports/run >> /var/log/etl-service/cron.log 2>&1

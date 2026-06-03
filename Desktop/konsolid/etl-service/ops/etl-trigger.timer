@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the ETL trigger every day at 06:00 (systemd-timer alternative to cron)
+
+[Timer]
+# Equivalent to the cron expression `0 6 * * *`.
+OnCalendar=*-*-* 06:00:00
+# If the machine was off at 06:00, run as soon as it comes back up.
+Persistent=true
+Unit=etl-trigger.service
+
+[Install]
+WantedBy=timers.target

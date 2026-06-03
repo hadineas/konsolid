@@ -1,0 +1,32 @@
+[Unit]
+Description=Metrics ETL service (consolidates SQL/CSV/REST into daily reports)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=etl
+Group=etl
+WorkingDirectory=/opt/etl-service
+# Environment can also live in /etc/etl-service.env (EnvironmentFile=)
+Environment=DB_URL=jdbc:postgresql://localhost:5432/metrics
+Environment=DB_USER=metrics
+Environment=DB_PASSWORD=metrics
+Environment=ETL_CSV_IN=/var/lib/etl-service/in
+Environment=ETL_REPORT_OUT=/var/lib/etl-service/out
+# Disable the in-app scheduler; the systemd timer (below) triggers runs instead.
+Environment=ETL_CRON=-
+ExecStart=/usr/bin/java -jar /opt/etl-service/etl-service.jar
+Restart=on-failure
+RestartSec=10
+# Logs go to the journal: `journalctl -u etl-service -f`
+StandardOutput=journal
+StandardError=journal
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/etl-service
+
+[Install]
+WantedBy=multi-user.target
